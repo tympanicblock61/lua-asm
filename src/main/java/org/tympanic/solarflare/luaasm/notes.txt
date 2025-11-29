@@ -1,0 +1,8 @@
+https://www.lua.org/source/5.1/
+
+compiler that makes the files:
+https://www.lua.org/source/5.1/luac.c.html
+
+c <-> java types
+https://github.com/jnr/jnr-ffi/blob/master/docs/TypeMappings.md
+

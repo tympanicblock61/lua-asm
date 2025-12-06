@@ -2,23 +2,24 @@ package org.tympanic.solarflare;
 
 import dev.puzzleshq.solarflare.carutil.CoronaArchive;
 import dev.puzzleshq.solarflare.carutil.io.CoronaArchiveReader;
-import org.tympanic.solarflare.luaasm.LuaCFile;
-import org.tympanic.solarflare.luaasm.LuaFunction;
-import org.tympanic.solarflare.luaasm.instructions.Instruction;
-import org.tympanic.solarflare.luaasm.instructions.lua51.GetGlobalInstruction;
-import org.tympanic.solarflare.luaasm.instructions.lua51.LoadConstantInstruction;
-import org.tympanic.solarflare.luaasm.instructions.lua51.MoveInstruction;
-import org.tympanic.solarflare.luaasm.versions.AbstractLuaVersion;
-import org.tympanic.solarflare.luaasm.versions.LuaVersion;
-import org.tympanic.solarflare.luaasm.versions.LuaVersions;
-import org.tympanic.solarflare.luaasm.visit.InstructionVisitor;
-import org.tympanic.solarflare.luaasm.visit.LuaVisitor;
-import org.tympanic.solarflare.luaasm.visit.versions.Lua51Visitor;
+import org.tympanic.solarflare.luaasm.common.interfaces.LuaFunction;
+import org.tympanic.solarflare.luaasm.file.LuaCFile;
+import org.tympanic.solarflare.luaasm.common.interfaces.Instruction;
+import org.tympanic.solarflare.luaasm.lua51.LuaConstants51;
+import org.tympanic.solarflare.luaasm.lua51.instructions.GetGlobalInstruction;
+import org.tympanic.solarflare.luaasm.lua51.instructions.LoadConstantInstruction;
+import org.tympanic.solarflare.luaasm.lua51.instructions.MoveInstruction;
+import org.tympanic.solarflare.luaasm.common.AbstractLuaVersion;
+import org.tympanic.solarflare.luaasm.common.interfaces.InstructionVisitor;
+import org.tympanic.solarflare.luaasm.common.LuaVisitor;
+import org.tympanic.solarflare.luaasm.lua51.Lua51Visitor;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Main {
@@ -31,67 +32,85 @@ public class Main {
         CoronaArchive archive = CoronaArchiveReader.fromFile(car);
         //archive.extractTo(output);
 
+        File in = new File(runDir, "libs/test.lu");
+        File out = new File(runDir, "libs/test_out.lu");
+
         LuaCFile file = new LuaCFile();
-        file.visit(new LuaReplaceGetWithSet());
+        file.fromFile(in);
+        file.visit(new Lua51Visitor()); // does nothing just prints
+        file.toFile(out);
+
+        System.out.println("in vs out comparison");
+        System.out.println(Files.size(in.toPath()));
+        System.out.println(Files.size(out.toPath()));
+
+
+
+        file = new LuaCFile();
+        file.fromFile(new File(runDir, "libs/lua40.lu"));
+        file.visit(new Lua40Visitor());
+
+        file = new LuaCFile();
         file.fromFile(new File(runDir, "libs/output/main.lu"));
-
-        for (Instruction instruction : file.topLevelFunction.code.values) {
-            System.out.println(instruction);
-        }
-
-//        for (Instruction instruction : getInstructions(version, file.topLevelFunction.code.values)) {
-//            if (instruction instanceof LoadConstantInstruction inst) {
-//                System.out.println(instruction);
-//                System.out.println(file.topLevelFunction.luaConstants.constants.values[inst.Bx]);
-//
-//            }
-//        }
+        file.visit(new Lua51Visitor());
 
 
-//        for (File file : output.listFiles()) {
-//            if (file.isFile()) {
-//                List<String> _args = new ArrayList<>();
-//                _args.add(file.toString());
-//                runJar(jar.toString(), new File(runDir, "libs/decomp/"+basename(file.toString())+".lua").toString(),_args);
-//            }
-//        }
+        System.out.println("sus file ahead");
+        file = new LuaCFile();
+        file.fromFile(new File(runDir, "libs/test.lu.B4480.luac"));
+        file.visit(new Lua51Visitor());
+        // runs fine
 
+        System.out.println("sus file ahead");
+        file = new LuaCFile();
+        file.fromFile(new File(runDir, "libs/test.lu.B4440.luac"));
+        file.visit(new Lua51Visitor());
+        System.out.println(Arrays.toString(((LuaConstants51) file.topLevelFunction.getConstants()).constants.values));
 
+        System.out.println("sus file ahead");
+        file = new LuaCFile();
+        file.fromFile(new File(runDir, "libs/test.lu.B4404.luac"));
+        file.visit(new Lua51Visitor());
+        System.out.println(Arrays.toString(((LuaConstants51) file.topLevelFunction.getConstants()).constants.values));
 
     }
 
-    static class LuaReplaceGetWithSet extends LuaVisitor implements InstructionVisitor, Lua51Visitor {
-
-        @Override
-        protected void walkFunction(LuaFunction fn) {
-            super.walkFunction(fn);
-        }
+    static class Lua40Visitor extends LuaVisitor implements InstructionVisitor {
 
         @Override
         public void visitInstruction(Instruction insn) {
-            System.out.println("visited generic instruction: "+insn.getClass().getSimpleName());
+            if (insn != null) System.out.println("lua4.0 instruction: "+insn.getClass().getSimpleName());
+            else System.out.println((Object) null);
+        }
+    }
+
+    static class Lua51Visitor extends LuaVisitor implements InstructionVisitor {
+        int i = 0;
+        LuaCFile file;
+
+        Lua51Visitor(LuaCFile original) {
+            this.file = original;
+            this.currentFunction = original.topLevelFunction;
+
         }
 
-        @Override
-        public void visitMOVE(MoveInstruction insn) {
-            System.out.println("visited move instruction: "+insn);
+        protected void walkFunction(LuaFunction fn) {
+            System.out.println("new function");
+            super.walkFunction(fn);
+            System.out.println("exit function");
         }
-
         @Override
-        public void visitLOADK(LoadConstantInstruction insn) {
-            System.out.println("visited load constant instruction: "+insn);
-        }
-
-        @Override
-        public void visitGETGLOBAL(GetGlobalInstruction insn) {
-            System.out.println("visited get global instruction: "+insn);
+        public void visitInstruction(Instruction insn) {
+            if (insn != null) System.out.println("lua5.1 instruction: "+i+": "+insn.getClass().getSimpleName());
+            else System.out.println((Object) null);
+            i++;
         }
     }
 
     public static Instruction[] getInstructions(AbstractLuaVersion version, Integer[] instructions) {
         Instruction[] insts = new Instruction[instructions.length];
         for (int i = 0; i<instructions.length; i++) {
-            insts[i] = version.instruction.fromInt(instructions[i]);
+            insts[i] = version.instructions.fromInt(instructions[i]);
         }
         return insts;
     }

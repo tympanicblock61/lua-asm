@@ -6,10 +6,12 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 import org.tympanic.solarflare.luaasm.lua51.Lua51Opcodes;
 import org.tympanic.solarflare.luaasm.lua51.LuaVersion51;
 
+import java.util.Objects;
+
 public class CloseInstruction implements Instruction {
     public static final Opcode opcode = Lua51Opcodes.OP_CLOSE;
 
-    int A;
+    public int A;
 
     @Override
     public Opcode getOpcode() {
@@ -28,5 +30,16 @@ public class CloseInstruction implements Instruction {
         int instruction = LuaVersion51.setOpcode(0, opcode.ordinal());
         instruction = LuaVersion51.setA(instruction, this.A);
         return instruction;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof CloseInstruction that)) return false;
+        return A == that.A;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(A);
     }
 }

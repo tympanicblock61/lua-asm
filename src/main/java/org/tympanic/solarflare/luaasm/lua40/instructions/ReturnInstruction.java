@@ -9,7 +9,7 @@ import org.tympanic.solarflare.luaasm.lua40.LuaVersion40;
 public class ReturnInstruction implements Instruction {
     public static final Opcode opcode = Lua40Opcodes.OP_RETURN;
 
-    int U;
+    public int U;
 
     @Override
     public Opcode getOpcode() {

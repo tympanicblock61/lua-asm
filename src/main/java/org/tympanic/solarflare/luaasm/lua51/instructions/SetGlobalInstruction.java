@@ -6,10 +6,12 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 import org.tympanic.solarflare.luaasm.lua51.Lua51Opcodes;
 import org.tympanic.solarflare.luaasm.lua51.LuaVersion51;
 
+import java.util.Objects;
+
 public class SetGlobalInstruction implements Instruction {
     public static final Opcode opcode = Lua51Opcodes.OP_SETGLOBAL;
-    int A;
-    int Bx;
+    public int A;
+    public int Bx;
 
     @Override
     public Opcode getOpcode() {
@@ -38,5 +40,16 @@ public class SetGlobalInstruction implements Instruction {
                 "A=" + A +
                 ", Bx=" + Bx +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof SetGlobalInstruction that)) return false;
+        return A == that.A && Bx == that.Bx;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(A, Bx);
     }
 }

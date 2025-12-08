@@ -9,7 +9,7 @@ import org.tympanic.solarflare.luaasm.lua40.LuaVersion40;
 public class PushNilInstruction implements Instruction {
     public static final Opcode opcode = Lua40Opcodes.OP_PUSHNIL;
 
-    int U;
+    public int U;
 
     @Override
     public Opcode getOpcode() {

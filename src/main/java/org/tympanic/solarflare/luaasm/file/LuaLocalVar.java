@@ -5,9 +5,9 @@ import org.tympanic.solarflare.luaasm.common.interfaces.LuaWritable;
 import java.nio.ByteBuffer;
 
 public class LuaLocalVar implements LuaWritable {
-    String varName;
-    int startpc;
-    int endpc;
+    public String varName;
+    public int startpc;
+    public int endpc;
 
     @Override
     public void readFromFile(LuaCFile file, ByteBuffer buffer) {

@@ -61,6 +61,8 @@ public class LuaCFile {
             buffer.position(start);
             this.header = luaVersion.readHeader(buffer);
 
+            luaVersion.setImportantValues(this.header);
+
             if (!Arrays.equals(header.getMagic(), LUA_SIGNATURE)) {
                 System.out.println("not a luac file");
                 return;

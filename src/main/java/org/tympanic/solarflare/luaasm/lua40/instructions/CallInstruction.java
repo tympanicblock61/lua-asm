@@ -9,8 +9,8 @@ import org.tympanic.solarflare.luaasm.lua40.LuaVersion40;
 public class CallInstruction implements Instruction {
     public static final Opcode opcode = Lua40Opcodes.OP_CALL;
 
-    int A;
-    int B;
+    public int A;
+    public int B;
 
     @Override
     public Opcode getOpcode() {

@@ -6,10 +6,12 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 import org.tympanic.solarflare.luaasm.lua51.Lua51Opcodes;
 import org.tympanic.solarflare.luaasm.lua51.LuaVersion51;
 
+import java.util.Objects;
+
 public class LoadNilInstruction implements Instruction {
     public static final Opcode opcode = Lua51Opcodes.OP_LOADNIL;
-    int A;
-    int B;
+    public int A;
+    public int B;
 
     @Override
     public Opcode getOpcode() {
@@ -38,5 +40,16 @@ public class LoadNilInstruction implements Instruction {
                 "A=" + A +
                 ", B=" + B +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof LoadNilInstruction that)) return false;
+        return A == that.A && B == that.B;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(A, B);
     }
 }

@@ -8,8 +8,8 @@ import org.tympanic.solarflare.luaasm.file.LuaVector;
 import java.nio.ByteBuffer;
 
 public class LuaDebugInfo40 implements LuaDebugInfo {
-    LuaVector<LuaLocalVar> localVars = new LuaVector<>(LuaLocalVar.class);
-    LuaVector<Integer> lineInfo = new LuaVector<>(Integer.class);
+    public LuaVector<LuaLocalVar> localVars = new LuaVector<>(LuaLocalVar.class);
+    public LuaVector<Integer> lineInfo = new LuaVector<>(Integer.class);
 
     @Override
     public void readFromFile(LuaCFile file, ByteBuffer buffer) {

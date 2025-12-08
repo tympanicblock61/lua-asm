@@ -122,8 +122,43 @@ public class LuaVersion51 extends AbstractLuaVersion {
         if (visitor instanceof Lua51Visitor vi) {
             switch ((Lua51Opcodes) instruction.getOpcode()) {
                 case OP_MOVE -> vi.visitMOVE((MoveInstruction) instruction);
-                case OP_GETGLOBAL -> vi.visitGETGLOBAL((GetGlobalInstruction) instruction);
                 case OP_LOADK -> vi.visitLOADK((LoadConstantInstruction) instruction);
+                case OP_LOADBOOL -> vi.visitLOADBOOL((LoadBoolInstruction) instruction);
+                case OP_LOADNIL -> vi.visitLOADNIL((LoadNilInstruction) instruction);
+                case OP_GETUPVAL -> vi.visitGETUPVAL((GetUpValueInstruction) instruction);
+                case OP_GETGLOBAL -> vi.visitGETGLOBAL((GetGlobalInstruction) instruction);
+                case OP_GETTABLE -> vi.visitGETTABLE((GetTableInstruction) instruction);
+                case OP_SETGLOBAL -> vi.visitSETGLOBAL((SetGlobalInstruction) instruction);
+                case OP_SETUPVAL -> vi.visitSETUPVAL((SetUpValueInstruction) instruction);
+                case OP_SETTABLE -> vi.visitSETTABLE((SetTableInstruction) instruction);
+                case OP_NEWTABLE -> vi.visitNEWTABLE((NewTableInstruction) instruction);
+                case OP_SELF -> vi.visitSELF((SelfInstruction) instruction);
+                case OP_ADD -> vi.visitADD((AdditionInstruction) instruction);
+                case OP_SUB -> vi.visitSUB((SubtractionInstruction) instruction);
+                case OP_MUL -> vi.visitMUL((MultiplicationInstruction) instruction);
+                case OP_DIV -> vi.visitDIV((DivisionInstruction) instruction);
+                case OP_MOD -> vi.visitMOD((ModInstruction) instruction);
+                case OP_POW -> vi.visitPOW((PowerInstruction) instruction);
+                case OP_UNM -> vi.visitUNM((UNMInstruction) instruction);
+                case OP_NOT -> vi.visitNOT((NotInstruction) instruction);
+                case OP_LEN -> vi.visitLEN((LengthInstruction) instruction);
+                case OP_CONCAT -> vi.visitCONCAT((ConCatenationInstruction) instruction);
+                case OP_JMP -> vi.visitJMP((JumpInstruction) instruction);
+                case OP_EQ -> vi.visitEQ((EqualInstruction) instruction);
+                case OP_LT -> vi.visitLT((LessThanInstruction) instruction);
+                case OP_LE -> vi.visitLE((LessThanEqualInstruction) instruction);
+                case OP_TEST -> vi.visitTEST((TestInstruction) instruction);
+                case OP_TESTSET -> vi.visitTESTSET((TestSetInstruction) instruction);
+                case OP_CALL -> vi.visitCALL((CallInstruction) instruction);
+                case OP_TAILCALL -> vi.visitTAILCALL((TailCallInstruction) instruction);
+                case OP_RETURN -> vi.visitRETURN((ReturnInstruction) instruction);
+                case OP_FORLOOP -> vi.visitFORLOOP((ForLoopInstruction) instruction);
+                case OP_FORPREP -> vi.visitFORPREP((ForPrepInstruction) instruction);
+                case OP_TFORLOOP -> vi.visitTFORLOOP((TForLoopInstruction) instruction);
+                case OP_SETLIST -> vi.visitSETLIST((SetListInstruction) instruction);
+                case OP_CLOSE -> vi.visitCLOSE((CloseInstruction) instruction);
+                case OP_CLOSURE -> vi.visitCLOSURE((ClosureInstruction) instruction);
+                case OP_VARARG -> vi.visitVARARG((VarArgInstruction) instruction);
             }
         }
     }

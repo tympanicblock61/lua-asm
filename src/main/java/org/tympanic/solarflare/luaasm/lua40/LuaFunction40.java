@@ -35,14 +35,14 @@ public class LuaFunction40 implements LuaFunction {
 //        Vector<u64> code;
 //    }
 
-    String source = null;
-    int lineDefined = 0;
-    int numparams = 0;
-    int isVararg = 0;
-    int maxstacksize = 0;
-    LuaDebugInfo40 debugInfo = new LuaDebugInfo40();
-    LuaConstants40 luaConstants = new LuaConstants40();
-    LuaVector<Instruction> code = new LuaVector<>(Instruction.class); // gonna need to add a way to add a custom reader to Vector during call
+    public String source = null;
+    public int lineDefined = 0;
+    public int numparams = 0;
+    public int isVararg = 0;
+    public int maxstacksize = 0;
+    public LuaDebugInfo40 debugInfo = new LuaDebugInfo40();
+    public LuaConstants40 luaConstants = new LuaConstants40();
+    public LuaVector<Instruction> code = new LuaVector<>(Instruction.class); // gonna need to add a way to add a custom reader to Vector during call
 
     @Override
     public String getSource() {

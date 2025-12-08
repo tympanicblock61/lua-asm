@@ -6,10 +6,12 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 import org.tympanic.solarflare.luaasm.lua51.Lua51Opcodes;
 import org.tympanic.solarflare.luaasm.lua51.LuaVersion51;
 
+import java.util.Objects;
+
 public class JumpInstruction implements Instruction {
     public static final Opcode opcode = Lua51Opcodes.OP_JMP;
 
-    int sBx;
+    public int sBx;
 
     @Override
     public Opcode getOpcode() {
@@ -28,5 +30,16 @@ public class JumpInstruction implements Instruction {
         int instruction = LuaVersion51.setOpcode(0, opcode.ordinal());
         instruction = LuaVersion51.setsBx(instruction, this.sBx);
         return instruction;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof JumpInstruction that)) return false;
+        return sBx == that.sBx;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(sBx);
     }
 }

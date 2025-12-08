@@ -26,9 +26,7 @@ public class LuaVersions {
     public LuaVersion getVersion(int version) {
         if (versions.containsKey(version)) {
             try {
-                LuaVersion lVersion = versions.get(version);
-                //lVersion.setImportantValues(version);
-                return lVersion;
+                return versions.get(version);
             } catch (Exception e) {
                 e.printStackTrace();
                 System.out.println("could not create new instance of version for: " + version);

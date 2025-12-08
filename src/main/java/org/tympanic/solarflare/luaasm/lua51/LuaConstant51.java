@@ -6,8 +6,8 @@ import org.tympanic.solarflare.luaasm.file.LuaCFile;
 import java.nio.ByteBuffer;
 
 public class LuaConstant51 implements LuaWritable {
-    byte type;
-    Object data;
+    public byte type;
+    public Object data;
 
     public void readFromFile(LuaCFile file, ByteBuffer buffer) {
         this.type = (byte) (buffer.get() & 0xFF);

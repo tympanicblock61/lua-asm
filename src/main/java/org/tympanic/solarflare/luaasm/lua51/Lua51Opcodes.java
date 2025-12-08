@@ -4,8 +4,8 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 
 public enum Lua51Opcodes implements Opcode {
     /*----------------------------------------------------------------------
-name            args    description
-------------------------------------------------------------------------*/
+    name            args    description
+    ------------------------------------------------------------------------*/
     OP_MOVE,/*      A B     R(A) := R(B)                                    */
     OP_LOADK,/*     A Bx    R(A) := Kst(Bx)                                 */
     OP_LOADBOOL,/*  A B C   R(A) := (Bool)B; if (C) pc++                    */

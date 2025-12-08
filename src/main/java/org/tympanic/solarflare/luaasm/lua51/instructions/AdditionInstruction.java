@@ -6,12 +6,14 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 import org.tympanic.solarflare.luaasm.lua51.Lua51Opcodes;
 import org.tympanic.solarflare.luaasm.lua51.LuaVersion51;
 
+import java.util.Objects;
+
 public class AdditionInstruction implements Instruction {
     public static final Opcode opcode = Lua51Opcodes.OP_ADD;
 
-    int A;
-    int B;
-    int C;
+    public int A;
+    public int B;
+    public int C;
 
     @Override
     public Opcode getOpcode() {
@@ -34,5 +36,16 @@ public class AdditionInstruction implements Instruction {
         instruction = LuaVersion51.setB(instruction, this.B);
         instruction = LuaVersion51.setC(instruction, this.C);
         return instruction;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof AdditionInstruction that)) return false;
+        return A == that.A && B == that.B && C == that.C;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(A, B, C);
     }
 }

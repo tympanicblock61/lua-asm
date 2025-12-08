@@ -9,6 +9,7 @@ import org.tympanic.solarflare.luaasm.file.LuaVector;
 
 public abstract class LuaVisitor {
 
+    public LuaFunction topLevel;
     public LuaVersion version;
     public LuaFunction currentFunction;
     public LuaVector<Instruction> currentList;
@@ -23,6 +24,7 @@ public abstract class LuaVisitor {
     }
 
     public final void visit(LuaFunction root) {
+        this.topLevel = root;
         walkFunction(root);
     }
 

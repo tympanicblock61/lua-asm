@@ -9,9 +9,9 @@ import org.tympanic.solarflare.luaasm.lua51.LuaConstants51;
 import java.nio.ByteBuffer;
 
 public class LuaConstants40 implements LuaConstants {
-    LuaVector<String> StringConstants = new LuaVector<>(String.class);
-    LuaVector<Integer> IntegerConstants = new LuaVector<>(Integer.class);
-    LuaVector<LuaFunction> Prototypes = new LuaVector<>(LuaFunction.class);
+    public LuaVector<String> StringConstants = new LuaVector<>(String.class);
+    public LuaVector<Integer> IntegerConstants = new LuaVector<>(Integer.class);
+    public LuaVector<LuaFunction> Prototypes = new LuaVector<>(LuaFunction.class);
 
     public void readFromFile(LuaCFile file, ByteBuffer buffer) {
         this.StringConstants.readFromFile(file, buffer);

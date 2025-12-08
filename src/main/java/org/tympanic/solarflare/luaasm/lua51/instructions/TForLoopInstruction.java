@@ -6,11 +6,13 @@ import org.tympanic.solarflare.luaasm.common.interfaces.Opcode;
 import org.tympanic.solarflare.luaasm.lua51.Lua51Opcodes;
 import org.tympanic.solarflare.luaasm.lua51.LuaVersion51;
 
+import java.util.Objects;
+
 public class TForLoopInstruction implements Instruction {
     public static final Opcode opcode = Lua51Opcodes.OP_TFORLOOP;
 
-    int A;
-    int C;
+    public int A;
+    public int C;
 
     @Override
     public Opcode getOpcode() {
@@ -31,5 +33,16 @@ public class TForLoopInstruction implements Instruction {
         instruction = LuaVersion51.setA(instruction, this.A);
         instruction = LuaVersion51.setC(instruction, this.C);
         return instruction;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof TForLoopInstruction that)) return false;
+        return A == that.A && C == that.C;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(A, C);
     }
 }
